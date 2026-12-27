@@ -1,0 +1,459 @@
+{
+ "listeners": 3000,
+ "matched_listeners": 2567,
+ "raw": [
+  {
+   "rec": false,
+   "n": 916423,
+   "back30": 0.16917,
+   "organic": 0.138027,
+   "full0": 0.498751
+  },
+  {
+   "rec": true,
+   "n": 1751661,
+   "back30": 0.210232,
+   "organic": 0.033634,
+   "full0": 0.650845
+  }
+ ],
+ "recommended_first_plays": 1751661,
+ "matched_recommended": 1138637,
+ "matched_organic": 689296,
+ "effects": {
+  "back30": {
+   "recommended": 0.205924,
+   "organic": 0.197678,
+   "diff": 0.008246,
+   "lo": 0.000919,
+   "hi": 0.015236,
+   "se": 0.003648,
+   "p": 0.023817,
+   "ratio": 1.041713,
+   "ratio_lo": 1.005908,
+   "ratio_hi": 1.077017
+  },
+  "back30_organic": {
+   "recommended": 0.040645,
+   "organic": 0.130631,
+   "diff": -0.089986,
+   "lo": -0.094672,
+   "hi": -0.085613,
+   "se": 0.002399,
+   "p": 0.0,
+   "ratio": 0.311144,
+   "ratio_lo": 0.29603,
+   "ratio_hi": 0.328095,
+   "p_holm": 0.0
+  },
+  "back7": {
+   "recommended": 0.065441,
+   "organic": 0.097693,
+   "diff": -0.032253,
+   "lo": -0.036827,
+   "hi": -0.027955,
+   "se": 0.002288,
+   "p": 0.0,
+   "ratio": 0.669858,
+   "ratio_lo": 0.631293,
+   "ratio_hi": 0.708676,
+   "p_holm": 0.0
+  },
+  "full0": {
+   "recommended": 0.623104,
+   "organic": 0.514417,
+   "diff": 0.108687,
+   "lo": 0.097188,
+   "hi": 0.119919,
+   "se": 0.005844,
+   "p": 0.0,
+   "ratio": 1.211282,
+   "ratio_lo": 1.189961,
+   "ratio_hi": 1.23389,
+   "p_holm": 0.0
+  },
+  "back_days_30": {
+   "recommended": 0.374041,
+   "organic": 0.452404,
+   "diff": -0.078363,
+   "lo": -0.100546,
+   "hi": -0.057137,
+   "se": 0.01105,
+   "p": 0.0,
+   "ratio": 0.826785,
+   "ratio_lo": 0.784904,
+   "ratio_hi": 0.869226,
+   "p_holm": 0.0
+  },
+  "other_next_listens": {
+   "recommended": 347.382295,
+   "organic": 342.98269,
+   "diff": 4.399605,
+   "lo": 0.82577,
+   "hi": 7.932249,
+   "se": 1.838091,
+   "p": 0.016685,
+   "ratio": 1.012827,
+   "ratio_lo": 1.003239,
+   "ratio_hi": 1.023719
+  }
+ },
+ "labels": {
+  "back30": "Came back within 30 days",
+  "back30_organic": "Came back by own choice within 30 days",
+  "back7": "Came back within 7 days",
+  "full0": "First play reached half the track",
+  "back_days_30": "Days with a return in 30 days",
+  "other_next_listens": "Other listens in the next 7 days (control)"
+ },
+ "checks": {
+  "Same listener only": {
+   "recommended": 0.210938,
+   "organic": 0.168554,
+   "diff": 0.042384,
+   "lo": 0.034955,
+   "hi": 0.050339,
+   "se": 0.003922,
+   "p": 0.0,
+   "ratio": 1.25146,
+   "ratio_lo": 1.201626,
+   "ratio_hi": 1.302407
+  },
+  "All eligible listeners": {
+   "recommended": 0.211708,
+   "organic": 0.200305,
+   "diff": 0.011403,
+   "lo": 0.006677,
+   "hi": 0.015934,
+   "se": 0.002356,
+   "p": 1e-06,
+   "ratio": 1.056928,
+   "ratio_lo": 1.034789,
+   "ratio_hi": 1.081183
+  },
+  "120 days of earlier history": {
+   "recommended": 0.202306,
+   "organic": 0.1971,
+   "diff": 0.005206,
+   "lo": -0.003927,
+   "hi": 0.013971,
+   "se": 0.004578,
+   "p": 0.255506,
+   "ratio": 1.026413,
+   "ratio_lo": 0.984149,
+   "ratio_hi": 1.071175
+  },
+  "First play reached half the track": {
+   "recommended": 0.280915,
+   "organic": 0.282772,
+   "diff": -0.001857,
+   "lo": -0.010632,
+   "hi": 0.006988,
+   "se": 0.004507,
+   "p": 0.680291,
+   "ratio": 0.993432,
+   "ratio_lo": 0.964378,
+   "ratio_hi": 1.025188
+  },
+  "Same listener and same day (exploratory)": {
+   "recommended": 0.173218,
+   "organic": 0.194134,
+   "diff": -0.020915,
+   "lo": -0.028458,
+   "hi": -0.013124,
+   "se": 0.003975,
+   "p": 0.0,
+   "ratio": 0.892262,
+   "ratio_lo": 0.855722,
+   "ratio_hi": 0.929845
+  },
+  "Also similar own-choice share of the track (exploratory)": {
+   "recommended": 0.198794,
+   "organic": 0.213333,
+   "diff": -0.014538,
+   "lo": -0.021171,
+   "hi": -0.007987,
+   "se": 0.003352,
+   "p": 1.4e-05,
+   "ratio": 0.931851,
+   "ratio_lo": 0.902849,
+   "ratio_hi": 0.963219
+  }
+ },
+ "groups": {
+  "popularity 0": {
+   "recommended": 0.221956,
+   "organic": 0.152371,
+   "diff": 0.069585,
+   "lo": 0.049327,
+   "hi": 0.08878,
+   "se": 0.010021,
+   "p": 0.0,
+   "ratio": 1.456681,
+   "ratio_lo": 1.298685,
+   "ratio_hi": 1.614259,
+   "listeners": 2062,
+   "p_holm": 0.0
+  },
+  "popularity 1": {
+   "recommended": 0.199288,
+   "organic": 0.171152,
+   "diff": 0.028136,
+   "lo": 0.015283,
+   "hi": 0.040977,
+   "se": 0.006585,
+   "p": 1.9e-05,
+   "ratio": 1.164391,
+   "ratio_lo": 1.083226,
+   "ratio_hi": 1.247315,
+   "listeners": 2058,
+   "p_holm": 9.7e-05
+  },
+  "popularity 2": {
+   "recommended": 0.191682,
+   "organic": 0.177013,
+   "diff": 0.014669,
+   "lo": 0.004975,
+   "hi": 0.024648,
+   "se": 0.005195,
+   "p": 0.004744,
+   "ratio": 1.08287,
+   "ratio_lo": 1.025957,
+   "ratio_hi": 1.143562,
+   "listeners": 2208,
+   "p_holm": 0.009489
+  },
+  "popularity 3": {
+   "recommended": 0.201962,
+   "organic": 0.195203,
+   "diff": 0.006758,
+   "lo": -0.001945,
+   "hi": 0.015534,
+   "se": 0.004511,
+   "p": 0.134051,
+   "ratio": 1.034622,
+   "ratio_lo": 0.989176,
+   "ratio_hi": 1.08036,
+   "listeners": 2391,
+   "p_holm": 0.134051
+  },
+  "popularity 4": {
+   "recommended": 0.2133,
+   "organic": 0.228523,
+   "diff": -0.015223,
+   "lo": -0.023563,
+   "hi": -0.00629,
+   "se": 0.004369,
+   "p": 0.000494,
+   "ratio": 0.933386,
+   "ratio_lo": 0.89748,
+   "ratio_hi": 0.969662,
+   "listeners": 2454,
+   "p_holm": 0.001482
+  },
+  "segment 0": {
+   "recommended": 0.158616,
+   "organic": 0.19154,
+   "diff": -0.032925,
+   "lo": -0.043395,
+   "hi": -0.022785,
+   "se": 0.005258,
+   "p": 0.0,
+   "ratio": 0.828106,
+   "ratio_lo": 0.78084,
+   "ratio_hi": 0.878697,
+   "listeners": 905,
+   "p_holm": 0.0
+  },
+  "segment 1": {
+   "recommended": 0.111112,
+   "organic": 0.137222,
+   "diff": -0.02611,
+   "lo": -0.039438,
+   "hi": -0.014088,
+   "se": 0.006579,
+   "p": 7.2e-05,
+   "ratio": 0.809727,
+   "ratio_lo": 0.720503,
+   "ratio_hi": 0.901143,
+   "listeners": 496,
+   "p_holm": 0.000289
+  },
+  "segment 2": {
+   "recommended": 0.24669,
+   "organic": 0.210676,
+   "diff": 0.036014,
+   "lo": 0.025617,
+   "hi": 0.046479,
+   "se": 0.005365,
+   "p": 0.0,
+   "ratio": 1.170946,
+   "ratio_lo": 1.116947,
+   "ratio_hi": 1.223991,
+   "listeners": 752,
+   "p_holm": 0.0
+  }
+ },
+ "overlap_weights": {
+  "recommended": 0.17918,
+  "organic": 0.183587,
+  "diff": -0.004407,
+  "se_two_way": 0.0034,
+  "lo": -0.011071,
+  "hi": 0.002257,
+  "ratio": 0.975995
+ },
+ "overlap_weights_own_choice": {
+  "recommended": 0.044311,
+  "organic": 0.138939,
+  "diff": -0.094628,
+  "se_two_way": 0.002501,
+  "lo": -0.09953,
+  "hi": -0.089725,
+  "ratio": 0.318925
+ },
+ "matched_two_way": {
+  "recommended": 0.206032,
+  "organic": 0.195494,
+  "diff": 0.010538,
+  "se_two_way": 0.004445,
+  "lo": 0.001827,
+  "hi": 0.019249,
+  "ratio": 1.053904
+ },
+ "rows_in_models": 967371,
+ "propensity_quantiles": [
+  0.046984,
+  0.180274,
+  0.687224,
+  0.951585,
+  0.985823
+ ],
+ "balance": [
+  {
+   "covariate": "log_pop",
+   "before": 0.342657,
+   "matched": 0.021807,
+   "overlap": 0.002283
+  },
+  {
+   "covariate": "track_age",
+   "before": -0.009556,
+   "matched": -0.002655,
+   "overlap": 0.001822
+  },
+  {
+   "covariate": "track_old",
+   "before": -0.021893,
+   "matched": 0.007187,
+   "overlap": -0.002367
+  },
+  {
+   "covariate": "plays_per_listener",
+   "before": 0.126023,
+   "matched": -0.071139,
+   "overlap": 0.017857
+  },
+  {
+   "covariate": "track_organic",
+   "before": -0.829453,
+   "matched": -0.687851,
+   "overlap": -0.01566
+  },
+  {
+   "covariate": "len",
+   "before": -0.173222,
+   "matched": -0.128706,
+   "overlap": -0.002359
+  },
+  {
+   "covariate": "hour",
+   "before": -0.143787,
+   "matched": -0.112964,
+   "overlap": -0.005652
+  },
+  {
+   "covariate": "weekday",
+   "before": 0.048178,
+   "matched": 0.054352,
+   "overlap": 0.005683
+  },
+  {
+   "covariate": "d0",
+   "before": 0.014265,
+   "matched": -0.00446,
+   "overlap": 0.00236
+  },
+  {
+   "covariate": "log_prior_listens",
+   "before": 0.124592,
+   "matched": 0.035646,
+   "overlap": 0.001109
+  },
+  {
+   "covariate": "prior_rec_share",
+   "before": 0.873624,
+   "matched": 0.019128,
+   "overlap": -0.001298
+  },
+  {
+   "covariate": "prior_new_share",
+   "before": 0.096637,
+   "matched": 0.03559,
+   "overlap": -0.000951
+  },
+  {
+   "covariate": "log_session_seconds",
+   "before": 0.240579,
+   "matched": 0.289636,
+   "overlap": 0.005355
+  }
+ ],
+ "sensitivity": {
+  "e_value": 1.250168,
+  "e_value_interval": 1.083,
+  "e_value_own_choice_overlap": 5.723206,
+  "robustness": {
+   "effect": -0.020673,
+   "robustness_value": 0.022215,
+   "strongest_observed": {
+    "log_pop": {
+     "with_treatment": 0.000535,
+     "with_outcome": 0.000569
+    },
+    "track_age": {
+     "with_treatment": 2.3e-05,
+     "with_outcome": 0.000471
+    },
+    "plays_per_listener": {
+     "with_treatment": 0.001827,
+     "with_outcome": 0.000249
+    },
+    "track_organic": {
+     "with_treatment": 0.070117,
+     "with_outcome": 0.000282
+    },
+    "len": {
+     "with_treatment": 0.000345,
+     "with_outcome": 0.000473
+    },
+    "log_prior_listens": {
+     "with_treatment": 0.000917,
+     "with_outcome": 0.001063
+    },
+    "prior_rec_share": {
+     "with_treatment": 7.2e-05,
+     "with_outcome": 3.3e-05
+    },
+    "prior_new_share": {
+     "with_treatment": 2.7e-05,
+     "with_outcome": 5.7e-05
+    },
+    "log_session_seconds": {
+     "with_treatment": 0.003847,
+     "with_outcome": 0.000139
+    }
+   }
+  }
+ }
+}

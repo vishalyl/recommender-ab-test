@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12070b">
+<title>How should a music service test a new recommender?</title>
+<meta name="description" content="A data science case study on a public log of music plays: what to measure, how many listeners a test needs, and what the log cannot tell you.">
+<meta name="author" content="vishalyl">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#finding">Recommender test</a>
+<nav class="tabs" aria-label="Views">
+  <a href="#finding" data-tab="finding"><span class="full">The finding</span><span class="short">Finding</span></a>
+  <a href="#stop" data-tab="stop"><span class="full">Stop a test</span><span class="short">Stop it</span></a>
+  <a href="#plan" data-tab="plan"><span class="full">Plan a test</span><span class="short">Plan it</span></a>
+  <a href="#count" data-tab="count"><span class="full">Change the score</span><span class="short">Score</span></a>
+  <a href="#findings" data-tab="findings"><span class="full">See the evidence</span><span class="short">Evidence</span></a>
+  <a href="#method" data-tab="method"><span class="full">How I did it</span><span class="short">Method</span></a>
+</nav></header>
+<main id="views">
+
+<section class="view" id="view-finding" data-view="finding" aria-labelledby="h-finding">
+  <div class="record">
+    <canvas id="record" tabindex="0" role="img" aria-label="A record made of points of light, one for each of the recommender’s guesses. Nearly all the lit points are amber: songs already known. A few stand up in blue: discoveries. The arrow keys turn it."></canvas>
+    <div class="label" aria-hidden="true"><b id="label-number"></b><span id="label-words"></span><em id="label-new"></em></div>
+  </div>
+  <div class="ask">
+    <p class="by">By <span data-author>vishalyl</span></p>
+    <p class="question">How should a music service test a new recommender?</p>
+    <h1 id="h-finding" tabindex="-1">Almost every “correct” recommendation was a song the listener already knew</h1>
+    <p class="answer"><strong><span data-n="offline.models.ranker.hits_that_are_replays" data-f="pct1ci"></span></strong> of right guesses, on one recorded day. Judge it on songs people discover and come back to.</p>
+    <p class="act"><a class="cta" href="#stop">Play: when do you stop a test?</a><button type="button" class="more" data-open="finding" aria-haspopup="dialog"><i aria-hidden="true">i</i><span>Details</span></button></p>
+  </div>
+  <div class="steps" role="group" aria-label="Steps of the picture">
+    <button type="button" data-step="0" aria-pressed="false"><b data-n="offline.lights.guesses" data-f="n0"></b> <span>guessed</span></button>
+    <button type="button" data-step="1" aria-pressed="false"><b data-n="offline.lights.correct" data-f="n0"></b> <span>right</span></button>
+    <button type="button" data-step="2" aria-pressed="false"><b data-n="offline.lights.known" data-f="n0"></b> <span>known</span></button>
+    <button type="button" data-step="3" aria-pressed="false"><b data-n="offline.lights.found" data-f="n0"></b> <span>new</span></button>
+  </div>
+  <button type="button" id="spin">Stop turning</button>
+</section>
+
+<section class="view" id="view-stop" data-view="stop" aria-labelledby="h-stop" hidden>
+  <div class="head"><h2 id="h-stop" tabindex="-1">When do you stop?</h2><span class="tag">simulated tests</span>
+    <div class="subs" role="group" aria-label="Choose a picture"><a href="#stop" data-pane="one">Play one test</a><a href="#stop/many" data-pane="many">Watch 400 at once</a></div><button type="button" class="more" data-open="stop" aria-haspopup="dialog"><i aria-hidden="true">i</i><span>Details</span></button></div>
+  <div class="panes">
+    <div class="pane lab" data-pane-of="one"></div>
+    <div class="pane" data-pane-of="many" id="peeking" hidden>
+      <div class="peek">
+        <div class="panel hot"><p><b id="daily-now"></b><span><strong>Checked every day:</strong> false alarms so far. By day 28: <span data-n="experiment.false_alarms.plain test, every day.declared" data-f="pct1ci"></span></span></p><div class="fit"><canvas id="daily" role="img"></canvas></div></div>
+        <div class="panel calm"><p><b id="weekly-now"></b><span><strong>Weekly, stricter early limit:</strong> by day 28: <span data-n="experiment.false_alarms.O'Brien-Fleming, every week.declared" data-f="pct1ci"></span></span></p><div class="fit"><canvas id="weekly" role="img"></canvas></div></div>
+      </div>
+      <div class="scrub"><button type="button" id="peek-play">Play</button><label for="day">Day of the test <output id="day-out" for="day"></output><input id="day" type="range" min="2" max="28" step="1" value="28"></label><p>Both groups are the same, so every flare is a false alarm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-plan" data-view="plan" aria-labelledby="h-plan" hidden>
+  <div class="head"><h2 id="h-plan" tabindex="-1">Plan the test</h2><span class="tag">estimate</span><button type="button" class="more" data-open="plan" aria-haspopup="dialog"><i aria-hidden="true">i</i><span>Details</span></button></div>
+  <div class="planner">
+    <div class="controls">
+      <label for="effect"><span>Smallest rise worth finding</span><output id="effect-out" for="effect"></output><input id="effect" type="range" min="2" max="20" step="1" value="5"></label>
+      <label for="pool"><span>Listeners you can enrol</span><output id="pool-out" for="pool"></output><input id="pool" type="range" min="0" max="9" step="1" value="4"></label>
+      <label for="power"><span>Chance of finding it</span><select id="power"><option value="0.7">70%</option><option value="0.8" selected>80% (usual)</option><option value="0.9">90%</option><option value="0.95">95%</option></select></label>
+      <label for="earlier"><span>Use earlier data</span><select id="earlier"><option value="yes" selected>Yes</option><option value="no">No</option></select></label>
+    </div>
+    <div class="crowd">
+      <canvas id="crowd" role="img" aria-label="The crowd of listeners the test needs, in two equal halves, beside the much smaller crowd in this log. The sentence next to it gives the same numbers."></canvas>
+      <p class="side old"><b></b><span>old recommender</span></p>
+      <p class="side new"><b></b><span>new one</span></p>
+      <p class="side log"><b data-n="experiment.window.listeners" data-f="n0"></b><span>all this log has</span></p>
+    </div>
+    <div class="lengths" id="lengths" role="group" aria-label="Length of the test"></div>
+    <p class="result" id="plan-result" role="status"></p>
+  </div>
+</section>
+
+<section class="view" id="view-count" data-view="count" aria-labelledby="h-count" hidden>
+  <div class="head"><h2 id="h-count" tabindex="-1">Who wins? It depends what you count</h2><button type="button" class="more" data-open="count" aria-haspopup="dialog"><i aria-hidden="true">i</i><span>Details</span></button></div>
+  <div class="panes"><div class="pane lab" data-pane-of="race"></div></div>
+</section>
+
+<section class="view" id="view-findings" data-view="findings" aria-labelledby="h-findings" hidden>
+  <div class="head"><h2 id="h-findings" tabindex="-1">Do recommended songs stick?</h2>
+    <div class="subs" role="group" aria-label="Choose a finding"><a href="#findings" data-pane="needle" data-heading="Do recommended songs stick?">Do songs stick?</a><a href="#findings/wave" data-pane="wave" data-heading="The ten-day wave">Ten-day wave</a><a href="#findings/groups" data-pane="groups" data-heading="Types of listener?">Listener groups</a></div><button type="button" class="more" data-open="findings" aria-haspopup="dialog"><i aria-hidden="true">i</i><span>Details</span></button></div>
+  <div class="panes">
+    <div class="pane lab" data-pane-of="needle"></div>
+    <div class="pane wave" data-pane-of="wave" hidden>
+      <div class="versus"><h3>After ten days, recommended songs come back in a wave</h3>
+        <p class="new"><b><span data-n="overview.ten_day_step.recommended.value" data-f="n2"></span>×</b><span>the day before, if recommended<br>95% interval <span data-n="overview.ten_day_step.recommended" data-f="range2"></span></span></p>
+        <p class="old"><b><span data-n="overview.ten_day_step.organic.value" data-f="n2"></span>×</b><span>if not<br>95% interval <span data-n="overview.ten_day_step.organic" data-f="range2"></span></span></p></div>
+      <div id="wave"></div>
+      <p class="read"><span id="wave-read" role="status"></span> <span class="mine">A ten-day rule? My reading, not documented.</span></p>
+    </div>
+    <div class="pane groups" data-pane-of="groups" hidden></div>
+  </div>
+</section>
+
+<section class="view" id="view-method" data-view="method" aria-labelledby="h-method" hidden>
+  <div class="head"><h2 id="h-method" tabindex="-1">How I did it</h2>
+    <div class="subs" role="group" aria-label="Choose a part"><a href="#method" data-pane="steps">Five steps</a><a href="#method/limits" data-pane="limits">Cannot tell</a><a href="#method/next" data-pane="next">Next</a><a href="#method/code" data-pane="code">Code</a></div></div>
+  <div class="panes">
+    <div class="pane cards five" data-pane-of="steps">
+      <button type="button" class="card" data-open="step-1" aria-haspopup="dialog"><span class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M22 8h60l16 16v48H22z" class="l"/><path d="M36 30l5 5 9-10M36 50l5 5 9-10" class="c"/><path d="M60 32h26M60 52h26" class="l"/></svg></span><span class="say"><b>Plan first</b><span>Rules set before this analysis. Offline scores already known.</span></span></button>
+      <button type="button" class="card" data-open="step-2" aria-haspopup="dialog"><span class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="12" y="10" width="16" height="11" class="a f"/><rect x="32" y="10" width="16" height="11" class="d f"/><rect x="52" y="10" width="16" height="11" class="d f"/><rect x="72" y="10" width="16" height="11" class="c f"/><rect x="92" y="10" width="16" height="11" class="d f"/><rect x="12" y="26" width="16" height="11" class="a f"/><rect x="32" y="26" width="16" height="11" class="d f"/><rect x="52" y="26" width="16" height="11" class="d f"/><rect x="72" y="26" width="16" height="11" class="d f"/><rect x="92" y="26" width="16" height="11" class="d f"/><rect x="12" y="42" width="16" height="11" class="a f"/><rect x="32" y="42" width="16" height="11" class="c f"/><rect x="52" y="42" width="16" height="11" class="d f"/><rect x="72" y="42" width="16" height="11" class="d f"/><rect x="92" y="42" width="16" height="11" class="d f"/><rect x="12" y="58" width="16" height="11" class="a f"/><rect x="32" y="58" width="16" height="11" class="d f"/><rect x="52" y="58" width="16" height="11" class="d f"/><rect x="72" y="58" width="16" height="11" class="d f"/><rect x="92" y="58" width="16" height="11" class="c f"/></svg></span><span class="say"><b>One row per listener and song</b><span>Built with SQL in DuckDB.</span></span></button>
+      <button type="button" class="card" data-open="step-3" aria-haspopup="dialog"><span class="pic"><em class="cyan">−<span data-n="experiment.cuped_interval.value" data-f="pct0"></span></em><span class="dots" data-dots="saved"></span></span><span class="say"><b>Measure the spread</b><span>Earlier data cuts the noise. 95% interval <span data-n="experiment.cuped_interval" data-f="range0"></span>.</span></span></button>
+      <button type="button" class="card" data-open="step-4" aria-haspopup="dialog"><span class="pic"><span id="mini-gaps"></span></span><span class="say"><b>Compare like with like</b><span>Eight comparisons. They did not agree.</span></span></button>
+      <button type="button" class="card" data-open="step-5" aria-haspopup="dialog"><span class="pic"><em class="amber"><span data-n="experiment.aa.cuped.value" data-f="pct1"></span></em><span class="dots" data-dots="alarms"></span></span><span class="say"><b>Test the test</b><span>False alarms in <span data-n="experiment.aa.splits" data-f="n0"></span> random splits. 95% interval <span data-n="experiment.aa.cuped" data-f="range1"></span>.</span></span></button>
+    </div>
+    <div class="pane cards five" data-pane-of="limits" hidden>
+      <button type="button" class="card" data-open="limits" aria-haspopup="dialog"><span class="pic"><em>0</em><span class="dots" data-dots="shown"></span></span><span class="say"><b>Is it better for listeners?</b><span>Nobody was shown its lists.</span></span></button>
+      <button type="button" class="card" data-open="limits" aria-haspopup="dialog"><span class="pic"><em class="amber"><span data-n="causal.balance_misses" data-f="n0"></span> of <span data-n="causal.balance_checked" data-f="n0"></span></em><span class="dots" data-dots="uneven"></span></span><span class="say"><b>Does recommending cause returns?</b><span>These factors stayed uneven.</span></span></button>
+      <button type="button" class="card" data-open="limits" aria-haspopup="dialog"><span class="pic"><em><span data-n="overview.alive_at_end.active_last_block" data-f="pct1"></span></em><span class="dots" data-dots="active"></span></span><span class="say"><b>Why do listeners leave?</b><span>Still active at the end. Almost nobody left.</span></span></button>
+      <button type="button" class="card" data-open="limits" aria-haspopup="dialog"><span class="pic"><em class="cyan"><span data-n="experiment.smallest_rise_here" data-f="pct0"></span></em><span class="dots" data-dots="rise"></span></span><span class="say"><b>Are there small effects?</b><span>Smallest rise this log could reliably find.</span></span></button>
+      <button type="button" class="card" data-open="limits" aria-haspopup="dialog"><span class="pic"><em>?</em></span><span class="say"><b>What about your service?</b><span>Measure your own spread first.</span></span></button>
+    </div>
+    <div class="pane cards three" data-pane-of="next" hidden>
+      <button type="button" class="card" data-open="next" aria-haspopup="dialog"><span class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M60 14a50 26 0 1 0 .1 0M60 22a36 18 0 1 0 .1 0M60 31a19 9 0 1 0 .1 0" class="a n"/><path d="M28 34V12M84 26V4M97 48V26" class="c"/><circle cx="28" cy="11" r="4" class="c f"/><circle cx="84" cy="5" r="4" class="c f"/><circle cx="97" cy="26" r="4" class="c f"/></svg></span><span class="say"><b>Change the measure</b><span>Count songs discovered and kept.</span></span></button>
+      <button type="button" class="card" data-open="next" aria-haspopup="dialog"><span class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M56 10a30 30 0 0 0 0 60z" class="a f"/><path d="M64 10a30 30 0 0 1 0 60z" class="c f"/></svg><em>28 days</em></span><span class="say"><b>Run a randomised test</b><span>New recommender against the current one.</span></span></button>
+      <button type="button" class="card" data-open="next" aria-haspopup="dialog"><span class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M6 40H114" class="l"/><path d="M30 14v-10M30 66v10M56 22v-18M56 58v18M82 28v-24M82 52v24M108 31v-27M108 49v27" class="g"/><path d="M6 40L18 32 30 44 43 38 56 47 69 36 82 34 95 37 108 36" class="n w"/></svg></span><span class="say"><b>Fix the looks first</b><span>One look at the end, or weekly with a stricter early limit.</span></span></button>
+    </div>
+    <div class="pane cards three" data-pane-of="code" hidden>
+      <div class="card"><span class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M44 18L20 40l24 22M76 18l24 22-24 22" class="c"/><path d="M68 12L52 68" class="l"/></svg></span><span class="say"><b>Code</b><span><a href="https://github.com/vishalyl/recommender-ab-test">Code and notebook</a></span><button type="button" data-open="step-2">See the main query</button></span></div>
+      <div class="card"><span class="pic"><em class="amber"><span data-n="overview.totals.listens" data-f="millions"></span></em></span><span class="say"><b>million plays</b><span><a href="https://huggingface.co/datasets/yandex/yambda">Yambda by Yandex</a>, Apache 2.0. <a href="https://arxiv.org/abs/2505.22238">Paper</a>.</span></span></div>
+      <div class="card"><span class="pic"><em><span data-n="overview.totals.listeners" data-f="n0"></span></em></span><span class="say"><b>anonymous listeners</b><span>This site holds only totals and averages.</span></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="panel" aria-labelledby="panel-title">
+<div class="panel-top"><h2 id="panel-title"></h2><button type="button" id="panel-close">Close</button></div>
+<div class="panel-body" id="panel-body" tabindex="0" role="group" aria-labelledby="panel-title">
+  <div data-more="finding" data-title="About the record" hidden>
+    <p>A music service wants to replace its recommender. What should the new one be judged on, and how should it be tested?</p>
+    <p>On a recorded day, <span data-n="offline.models.ranker.hits_that_are_replays" data-f="pct1ci"></span> of the recommender’s correct guesses were songs the listener had played before. I would judge it on songs people discover and come back to. Detecting a 5% rise in that takes about <span data-n="experiment.both_groups_5" data-f="round"></span> listeners for four weeks, far more than the <span data-n="experiment.window.listeners" data-f="n0"></span> this log can offer.</p>
+    <p>One point is one guess on one recorded day, ten for each listener. The counts are exact; where a point sits and how brightly it shines mean nothing.</p>
+    <p>The log covers <span data-n="overview.totals.listens" data-f="million"></span> plays by <span data-n="overview.totals.listeners" data-f="n0"></span> anonymous listeners over about 300 days. <span data-n="overview.totals.rec_share" data-f="pct0"></span> of the plays started from a recommendation.</p>
+  </div>
+  <div data-more="stop" data-title="Stopping a test" hidden>
+    <h3>The game</h3><div class="lab-notes" id="notes-analyst"></div>
+    <h3>Checking a test every day more than triples the false alarms</h3>
+    <p>Share of tests that had wrongly declared a winner by each day, in <span data-n="experiment.aa.splits" data-f="n0"></span> simulated tests where both groups were the same.</p>
+    <div id="peek-chart"></div>
+    <p class="note"><strong>The lines are simulated here in your browser</strong> to show how a test wanders: <span id="peek-n"></span> tests in each picture, between two identical groups. A line that crosses the limit flares and stops, because the test would have been called. The two percentages are the saved result from the <span data-n="experiment.aa.splits" data-f="n0"></span> tests on real listeners, and the lines were drawn to match them day by day.</p>
+    <p>Weekly checks with a stricter limit early on (O’Brien-Fleming) keep false alarms at <span data-n="experiment.false_alarms.O'Brien-Fleming, every week.declared" data-f="pct1ci"></span>. They cost little: with a real 10% rise they found it in <span data-n="experiment.power_10.O'Brien-Fleming, every week.value" data-f="pct0"></span> of tests, against <span data-n="experiment.power_10.one look at day 28.value" data-f="pct0"></span> for a single look at the end. All tests re-split the same recorded listeners, so the interval covers simulation error only.</p>
+  </div>
+  <div data-more="plan" data-title="How the test size is worked out" hidden>
+    <p>The test counts <strong>kept discoveries</strong>: songs a listener plays for the first time during the test and plays at least half of again on a later day. Half the listeners get the new recommender, half keep the old one.</p>
+    <p>One point is <span id="per"></span> listeners, and every point takes the same floor space. <span id="missing"></span></p>
+    <h3>Listeners needed for each test length</h3><p>Both groups together. Only the three lengths I measured are shown.</p>
+    <div id="plan-chart"></div>
+    <p><strong>Measured:</strong> how much kept discoveries vary between <span data-n="experiment.window.listeners" data-f="n0"></span> real listeners. <strong>Assumed:</strong> two equal groups, a two-sided test at 5%, one look at the end, and a rise of the same percentage for every listener, which also widens the spread. No live test was run. A simpler formula, in which every listener gains the same number of songs, asks for <span data-n="experiment.formula_check.per_arm" data-f="n0"></span> in each group for a 5% rise over 28 days; in whole tests drawn from the real listeners, that size found the rise <span data-n="experiment.formula_check.same_percentage_for_all" data-f="pct0ci"></span> of the time, close to the 80% it promises. Four other start dates moved the 28-day answer by up to about <span data-n="experiment.calendar_shift" data-f="pct0"></span>.</p>
+  </div>
+  <div data-more="count" data-title="What the score means" hidden>
+    <p>Six recommenders guess what each listener will play on one recorded day.</p>
+    <div class="lab-notes" id="notes-race"></div>
+    <p>Simply replaying favourites earns <span data-n="offline.favourites_share_of_score" data-f="pct0"></span> of the full recommender’s score on all songs, and zero on new ones. The full recommender still leads on new songs, but at only <span data-n="offline.models.ranker.ndcg_discovery" data-f="n4ci"></span>. This replays one recorded day; nobody was shown these lists.</p>
+    <h3>All songs</h3><div id="all-chart"></div><h3>Only songs new to the listener</h3><div id="new-chart"></div>
+  </div>
+  <div data-more="findings/needle" data-title="Do recommended songs stick? Cannot tell" hidden>
+    <div class="lab-notes" id="notes-needle"></div>
+    <p>Coming back means playing at least half of the song on a later day. “Chosen” means the play did not start from a personalised feed or playlist, so it can include an album running on.</p>
+    <p>This is an association, not an effect of recommending. My planned comparison gives <span data-n="causal.main" data-f="gap"></span> for recommended songs. The comparisons do not agree, and they are not all about the same plays: matching describes recommended plays that have a chosen twin, weighting describes plays that could have gone either way. The two starred ones were added after seeing the data. My conclusion is “cannot tell”: people often search for songs they already like, and the log does not record why a song was played.
+      </p><h3>What each comparison does</h3><ul>
+        <li><strong>Planned comparison:</strong> same listener, same 30-day block, songs of similar popularity and age.</li>
+        <li><strong>Same listener only:</strong> no matching on the song.</li>
+        <li><strong>All listeners:</strong> the planned matching on everyone, not a random sample of listeners.</li>
+        <li><strong>Longer history:</strong> only first plays from day 180, so “first” is more certain.</li>
+        <li><strong>Past halfway:</strong> only first plays that reached half the song. That happens after the recommendation, so read it with care.</li>
+        <li><strong>Weighting:</strong> weights from a model of who gets recommended what, in place of matching.</li>
+        <li><strong>Same day*:</strong> the planned matching within one day.</li>
+        <li><strong>Same kind of song*:</strong> also matched on how often others choose the song themselves.</li></ul>
+    <h3>Unadjusted: share of first plays the listener had come back to</h3><div id="curve-chart"></div>
+    <p class="note">The line marks day 10. Recommended repeats step up once 240 hours have passed since the listener last played the song: the eleventh 24-hour stretch after that play has more of them than the tenth (<span data-n="overview.ten_day_step.recommended" data-f="timesci"></span>). Repeats that did not start from a recommendation show no step (<span data-n="overview.ten_day_step.organic" data-f="timesci"></span>). This looks like a ten-day rule in the service’s recommender. I infer that from the log; it is not documented.</p>
+    <p class="note"><strong>Coming back by choice (a secondary outcome).</strong> If only returns that were themselves chosen count, <span data-n="causal.own_choice.recommended" data-f="pct1"></span> of recommended first plays were followed by one within 30 days, against <span data-n="causal.own_choice.organic" data-f="pct1"></span> of chosen ones, after the same weighting. This is also an association: it may show who listens by recommendation, not what recommending does.</p>
+  </div>
+  <div data-more="findings/wave" data-title="The ten-day wave" hidden>
+    <p>Repeat plays by hours since the listener last played the song: the tenth 24-hour stretch, then the eleventh.</p>
+    <p>Up: started by a recommendation. Down: not. Both use the same scale. The white line repeats the day before, hour for hour, so anything beyond it is extra; the daily rise and fall is people’s routine. Repeats by <span data-n="overview.repeat_listeners" data-f="n0"></span> listeners, from a random sample of 2,000. In brackets: 95% intervals. I looked for this after seeing a bend in the return curve, and the ten-day rule is my reading of it.</p>
+    <div id="notes-wave"></div>
+  </div>
+  <div data-more="findings/groups" data-title="Three listening styles that shade into each other" hidden>
+    <p>One dot is about 10 listeners. It starts in its group and ends in the group it was in during the next 60 days.</p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Table of the three groups, scrolls sideways on small screens"><table id="segment-table"><thead><tr><th scope="col">Group</th><th scope="col">Listeners</th><th scope="col">Active days</th><th scope="col">Self-chosen</th><th scope="col">New songs</th></tr></thead><tbody></tbody></table></div>
+    <p>In the table: each group’s share of listeners, then the median listener’s active days out of 60, share of plays they chose themselves, and share of plays that were new songs. Based on <span data-n="segments.listeners" data-f="n0"></span> listeners. Overall <span data-n="segments.kept_segment" data-f="pct0ci"></span> kept their group. But made-up data without real groups, whose listeners are just as consistent over time, keeps <span data-n="segments.kept_without_groups_exploratory.value" data-f="pct0"></span>, so staying put does not prove the groups are real. The grouping is repeatable, but the groups overlap heavily (separation score <span data-n="segments.separation" data-f="n2"></span>, where 1 means clearly apart; random data without groups scored <span data-n="segments.separation_null" data-f="n2"></span>). Use them to report results, not as fixed types of people.</p>
+    <h3>Share still in the same group 60 days later</h3><div id="segment-chart"></div>
+  </div>
+  <div data-more="step-1" data-title="Step 1 of 5" hidden><ul class="plain"><li><strong>Wrote the plan first.</strong> The question, the main measure and what would change my mind were fixed before I computed any return rate.</li></ul></div>
+<div data-more="step-2" data-title="Step 2 of 5" hidden><ul class="plain"><li><strong>Built one row per listener and song</strong> with SQL in DuckDB: how the first play started, and the first later day the listener came back.</li></ul><p>This query counts kept discoveries, on the day the listener first comes back. <code>first_play</code> holds one row per listener and song: <code>d0</code> is the day of the first play, <code>back_day</code> the first later day with a play of at least half the song.</p><pre tabindex="0" aria-label="SQL query for kept discoveries"><code id="sql"></code></pre></div>
+<div data-more="step-3" data-title="Step 3 of 5" hidden><ul class="plain"><li><strong>Measured the spread between listeners</strong>, then turned it into test sizes. Using each listener’s previous 28 days (a method called CUPED) removes <span data-n="experiment.cuped_interval" data-f="pct0ci"></span> of the variance, so the test needs about that share fewer listeners.</li></ul></div>
+<div data-more="step-4" data-title="Step 4 of 5" hidden><ul class="plain"><li><strong>Compared like with like.</strong> I matched <span data-n="causal.matched_recommended" data-f="n0"></span> recommended first plays to <span data-n="causal.matched_organic" data-f="n0"></span> chosen ones by the same <span data-n="causal.matched_listeners" data-f="n0"></span> listeners, then tried to break the result with other comparisons. They did not agree, so I do not base the advice on it.</li></ul></div>
+<div data-more="step-5" data-title="Step 5 of 5" hidden><ul class="plain"><li><strong>Tested the test.</strong> I split the same listeners at random <span data-n="experiment.aa.splits" data-f="n0"></span> times. A sound method should cry wolf 5% of the time; mine did <span data-n="experiment.aa.cuped" data-f="pct1ci"></span>. Counting plays instead of listeners as the unit, on the share of plays stopped before halfway, did so <span data-n="experiment.aa.short_share.plays_as_unit.value" data-f="pct0"></span> of the time.</li></ul></div>
+  <div data-more="limits" data-title="What this cannot tell you" hidden>
+    <ul id="limit-list">
+    <li><strong>Whether the new recommender is better for listeners.</strong> Nobody was shown its lists. The offline scores compare guesses with one recorded day.</li>
+    <li><strong>Whether recommending a song makes people return to it.</strong> Even after matching, the two kinds of play still differed on <span data-n="causal.balance_misses" data-f="n0"></span> of <span data-n="causal.balance_checked" data-f="n0"></span> measured factors, most of all in how often other listeners choose the song for themselves (a gap of <span data-n="causal.worst_balance.gap" data-f="n2"></span> standard deviations; I aimed for under 0.1). Only a randomised test can settle it.</li>
+    <li><strong>Why listeners leave.</strong> <span data-n="overview.alive_at_end.active_last_block" data-f="pct1"></span> of the listeners in the file were still active in its last 30 days, so it holds almost nobody who left.</li>
+    <li><strong>Small effects.</strong> This log is too small for them. With all <span data-n="experiment.window.listeners" data-f="n0"></span> eligible listeners here, a 28-day test would reliably find only a rise of about <span data-n="experiment.smallest_rise_here" data-f="pct0"></span> or more.</li>
+    <li><strong>Your own service’s numbers.</strong> The publisher chose which listeners to include. Measure the spread again on your own listeners before fixing a test size.</li>
+  </ul>
+    <p>Post-hoc analysis of saved model results: the test day had been looked at before. All experiments on this page are simulated on recorded days.</p>
+    <p>Listeners are anonymous numbers, sampled by the publisher.</p>
+  </div>
+  <div data-more="next" data-title="What I would do next" hidden><ol>
+    <li>Make kept discoveries per listener the main measure, and stop choosing recommenders on the all-songs score alone.</li>
+    <li>Run a randomised test of the new recommender against the current one for 28 days, sized with the planner on this site and with the service’s own numbers.</li>
+    <li>Fix the rules before the start: one look at the end, or weekly looks with the stricter early limit. Beside the main measure, report the returns that listeners started without a recommendation, because the service’s own repeat rule can raise the total. Watch listening hours, active days and dislikes for harm.</li>
+  </ol></div>
+</div>
+</dialog>
+<noscript><p>The numbers and charts on this page need JavaScript.</p></noscript>
+<script src="lab_data.js"></script>
+<script src="data.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="planner.js"></script>
+<script src="sim.js"></script>
+<script src="scenes.js"></script>
+<script src="figures.js"></script>
+<script src="lab.js"></script>
+<script src="groups.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

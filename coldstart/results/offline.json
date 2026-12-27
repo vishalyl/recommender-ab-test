@@ -1,0 +1,350 @@
+{
+ "note": "Replay of one recorded day. Nobody was shown these lists.",
+ "listeners": 4599,
+ "test_listens_replay_share": {
+  "value": 0.683129,
+  "lo": 0.671499,
+  "hi": 0.693865,
+  "se": 0.00565
+ },
+ "discovery_listeners": 3539,
+ "models": {
+  "ranker": {
+   "label": "Full pipeline",
+   "played_before_share": {
+    "value": 0.969124,
+    "lo": 0.965209,
+    "hi": 0.972842,
+    "se": 0.001922
+   },
+   "hits": 1.914547,
+   "new_hits": 0.013264,
+   "hits_that_are_replays": {
+    "value": 0.993072,
+    "lo": 0.99075,
+    "hi": 0.995304,
+    "se": 0.001148
+   },
+   "ndcg_all_from_replays": {
+    "value": 0.992612,
+    "lo": 0.990026,
+    "hi": 0.994967,
+    "se": 0.001236
+   },
+   "discovery_list": "discovery_test",
+   "ndcg_all": {
+    "value": 0.233254,
+    "lo": 0.224391,
+    "hi": 0.241379,
+    "se": 0.004209
+   },
+   "ndcg_discovery": {
+    "value": 0.042586,
+    "lo": 0.038829,
+    "hi": 0.046522,
+    "se": 0.001961
+   }
+  },
+  "own_history": {
+   "label": "Replay your favourites",
+   "played_before_share": {
+    "value": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "se": 0.0
+   },
+   "hits": 1.736899,
+   "new_hits": 0.0,
+   "hits_that_are_replays": {
+    "value": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "se": 0.0
+   },
+   "ndcg_all_from_replays": {
+    "value": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "se": 0.0
+   },
+   "discovery_list": "test",
+   "ndcg_all": {
+    "value": 0.210847,
+    "lo": 0.202116,
+    "hi": 0.21901,
+    "se": 0.004361
+   },
+   "ndcg_discovery": {
+    "value": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "se": 0.0
+   }
+  },
+  "two_tower": {
+   "label": "Two-tower",
+   "played_before_share": {
+    "value": 0.998174,
+    "lo": 0.997369,
+    "hi": 0.998869,
+    "se": 0.000388
+   },
+   "hits": 0.880191,
+   "new_hits": 0.000652,
+   "hits_that_are_replays": {
+    "value": 0.999259,
+    "lo": 0.998053,
+    "hi": 1.0,
+    "se": 0.000546
+   },
+   "ndcg_all_from_replays": {
+    "value": 0.999548,
+    "lo": 0.998812,
+    "hi": 1.0,
+    "se": 0.000337
+   },
+   "discovery_list": "test_no_offset",
+   "ndcg_all": {
+    "value": 0.107816,
+    "lo": 0.102423,
+    "hi": 0.113139,
+    "se": 0.002748
+   },
+   "ndcg_discovery": {
+    "value": 0.028939,
+    "lo": 0.025936,
+    "hi": 0.032093,
+    "se": 0.001573
+   }
+  },
+  "itemknn": {
+   "label": "ItemKNN",
+   "played_before_share": {
+    "value": 0.821439,
+    "lo": 0.814503,
+    "hi": 0.828333,
+    "se": 0.003461
+   },
+   "hits": 0.817352,
+   "new_hits": 0.019569,
+   "hits_that_are_replays": {
+    "value": 0.976057,
+    "lo": 0.970193,
+    "hi": 0.981054,
+    "se": 0.002765
+   },
+   "ndcg_all_from_replays": {
+    "value": 0.984074,
+    "lo": 0.97972,
+    "hi": 0.987853,
+    "se": 0.002069
+   },
+   "discovery_list": "discovery_test",
+   "ndcg_all": {
+    "value": 0.108211,
+    "lo": 0.102444,
+    "hi": 0.113846,
+    "se": 0.002892
+   },
+   "ndcg_discovery": {
+    "value": 0.019224,
+    "lo": 0.016649,
+    "hi": 0.021999,
+    "se": 0.00135
+   }
+  },
+  "sasrec64": {
+   "label": "SASRec-64",
+   "played_before_share": {
+    "value": 0.999522,
+    "lo": 0.999064,
+    "hi": 0.999891,
+    "se": 0.000212
+   },
+   "hits": 0.703196,
+   "new_hits": 0.0,
+   "hits_that_are_replays": {
+    "value": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "se": 0.0
+   },
+   "ndcg_all_from_replays": {
+    "value": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "se": 0.0
+   },
+   "discovery_list": "test_no_offset",
+   "ndcg_all": {
+    "value": 0.094164,
+    "lo": 0.089252,
+    "hi": 0.099076,
+    "se": 0.002522
+   },
+   "ndcg_discovery": {
+    "value": 0.01634,
+    "lo": 0.014294,
+    "hi": 0.018445,
+    "se": 0.001082
+   }
+  },
+  "decay_pop": {
+   "label": "Popular lately",
+   "played_before_share": {
+    "value": 0.122896,
+    "lo": 0.118221,
+    "hi": 0.127723,
+    "se": 0.002394
+   },
+   "hits": 0.210263,
+   "new_hits": 0.081974,
+   "hits_that_are_replays": {
+    "value": 0.610134,
+    "lo": 0.570227,
+    "hi": 0.646253,
+    "se": 0.019528
+   },
+   "ndcg_all_from_replays": {
+    "value": 0.58857,
+    "lo": 0.546478,
+    "hi": 0.62791,
+    "se": 0.021048
+   },
+   "discovery_list": "discovery_test",
+   "ndcg_all": {
+    "value": 0.024986,
+    "lo": 0.022731,
+    "hi": 0.027344,
+    "se": 0.001169
+   },
+   "ndcg_discovery": {
+    "value": 0.020282,
+    "lo": 0.0175,
+    "hi": 0.023428,
+    "se": 0.001512
+   }
+  }
+ },
+ "paired": {
+  "ranker_minus_own_history": {
+   "all": {
+    "value": 0.022408,
+    "lo": 0.018371,
+    "hi": 0.026094,
+    "se": 0.001984
+   },
+   "discovery": {
+    "value": 0.042586,
+    "lo": 0.038829,
+    "hi": 0.046522,
+    "se": 0.001961
+   }
+  },
+  "ranker_minus_two_tower": {
+   "all": {
+    "value": 0.125438,
+    "lo": 0.118376,
+    "hi": 0.132122,
+    "se": 0.003513
+   },
+   "discovery": {
+    "value": 0.013647,
+    "lo": 0.00998,
+    "hi": 0.017461,
+    "se": 0.001904
+   }
+  },
+  "ranker_minus_itemknn": {
+   "all": {
+    "value": 0.125044,
+    "lo": 0.118555,
+    "hi": 0.13171,
+    "se": 0.003286
+   },
+   "discovery": {
+    "value": 0.023361,
+    "lo": 0.019548,
+    "hi": 0.027245,
+    "se": 0.002006
+   }
+  },
+  "ranker_minus_sasrec64": {
+   "all": {
+    "value": 0.13909,
+    "lo": 0.132085,
+    "hi": 0.145467,
+    "se": 0.003419
+   },
+   "discovery": {
+    "value": 0.026245,
+    "lo": 0.022585,
+    "hi": 0.030048,
+    "se": 0.001947
+   }
+  },
+  "ranker_minus_decay_pop": {
+   "all": {
+    "value": 0.208269,
+    "lo": 0.199473,
+    "hi": 0.216158,
+    "se": 0.004136
+   },
+   "discovery": {
+    "value": 0.022303,
+    "lo": 0.018307,
+    "hi": 0.025916,
+    "se": 0.001953
+   }
+  }
+ },
+ "order": {
+  "all": [
+   "ranker",
+   "own_history",
+   "itemknn",
+   "two_tower",
+   "sasrec64",
+   "decay_pop"
+  ],
+  "discovery": [
+   "ranker",
+   "two_tower",
+   "decay_pop",
+   "itemknn",
+   "sasrec64",
+   "own_history"
+  ]
+ },
+ "project_ab_test": {
+  "note": "A replay simulation of one recorded day, not an experiment: nobody saw either list. Its arm A is weak: SASRec-64 with a bonus for familiar tracks, which simply replaying favourites beats.",
+  "metric": "distinct tracks in the top 10 that the listener really played on the test day",
+  "simulated": true,
+  "published_difference": {
+   "a": 0.709961,
+   "b": 1.92931,
+   "diff": 1.21935,
+   "lo": 1.101555,
+   "hi": 1.337145
+  },
+  "ranker_minus_weak_arm_hits": {
+   "value": 1.21135,
+   "lo": 1.150902,
+   "hi": 1.268107,
+   "se": 0.029977
+  },
+  "favourites_minus_weak_arm_hits": {
+   "value": 1.033703,
+   "lo": 0.968026,
+   "hi": 1.095461,
+   "se": 0.032189
+  },
+  "ranker_minus_favourites_hits": {
+   "value": 0.177647,
+   "lo": 0.145032,
+   "hi": 0.209828,
+   "se": 0.016758
+  }
+ },
+ "largest_gap_to_published_scores": 0.0
+}

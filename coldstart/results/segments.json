@@ -1,0 +1,120 @@
+{
+ "simple_rule_exploratory": {
+  "rule": "|--- organic_share <= 0.54\n|   |--- class: 2\n|--- organic_share >  0.54\n|   |--- first_play_share <= 0.39\n|   |   |--- class: 0\n|   |--- first_play_share >  0.39\n|   |   |--- class: 1\n",
+  "agreement": 0.727938
+ },
+ "names": [
+  "Choosers",
+  "Light samplers",
+  "Lean-back listeners"
+ ],
+ "listeners": 5789,
+ "k": 3,
+ "choices": {
+  "3": {
+   "ari": 0.911862,
+   "ari_null": 0.714259,
+   "silhouette": 0.220329,
+   "silhouette_null": 0.185569
+  },
+  "4": {
+   "ari": 0.777431,
+   "ari_null": 0.748196,
+   "silhouette": 0.190209,
+   "silhouette_null": 0.163896
+  },
+  "5": {
+   "ari": 0.731819,
+   "ari_null": 0.613277,
+   "silhouette": 0.184095,
+   "silhouette_null": 0.161253
+  },
+  "6": {
+   "ari": 0.890664,
+   "ari_null": 0.729903,
+   "silhouette": 0.183273,
+   "silhouette_null": 0.15669
+  }
+ },
+ "followed": 5629,
+ "chosen_ari": 0.911862,
+ "kept_segment": {
+  "value": 0.758749,
+  "lo": 0.747553,
+  "hi": 0.769764,
+  "se": 0.005646
+ },
+ "kept_without_groups_exploratory": {
+  "value": 0.723805,
+  "lowest": 0.71025,
+  "highest": 0.73601
+ },
+ "kept_by_chance": 0.354254,
+ "feature_rank_correlation": {
+  "active_days": 0.761597,
+  "minutes_per_day": 0.741293,
+  "organic_share": 0.830115,
+  "first_play_share": 0.729804,
+  "short_share": 0.839922,
+  "top10_share": 0.754127
+ },
+ "profile": [
+  {
+   "segment": 0,
+   "active_days": 37.0,
+   "minutes_per_day": 66.689384,
+   "organic_share": 0.841811,
+   "first_play_share": 0.156124,
+   "short_share": 0.428663,
+   "top10_share": 0.163105,
+   "listens": 1275.5
+  },
+  {
+   "segment": 1,
+   "active_days": 13.0,
+   "minutes_per_day": 43.325052,
+   "organic_share": 0.42,
+   "first_play_share": 0.542929,
+   "short_share": 0.360502,
+   "top10_share": 0.127182,
+   "listens": 252.0
+  },
+  {
+   "segment": 2,
+   "active_days": 42.0,
+   "minutes_per_day": 111.401674,
+   "organic_share": 0.258635,
+   "first_play_share": 0.225436,
+   "short_share": 0.196458,
+   "top10_share": 0.050607,
+   "listens": 1769.5
+  }
+ ],
+ "size": [
+  0.406979,
+  0.237865,
+  0.355156
+ ],
+ "listen_share": [
+  0.423708,
+  0.057184,
+  0.519108
+ ],
+ "moves": [
+  [
+   0.781129,
+   0.079276,
+   0.139595
+  ],
+  [
+   0.173397,
+   0.649248,
+   0.177356
+  ],
+  [
+   0.118337,
+   0.080685,
+   0.800978
+  ]
+ ]
+}
